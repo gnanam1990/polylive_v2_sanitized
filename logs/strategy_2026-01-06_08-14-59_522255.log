@@ -1,0 +1,6 @@
+2026-01-06 08:14:59.524 | INFO     | engine_strategy:run_strategy_engine:245 - Initialize Strategy Engine w/ FastAPI
+2026-01-06 08:14:59.525 | INFO     | engine_strategy:strategy_loop:89 - Starting Strategy Loop...
+2026-01-06 08:15:00.866 | INFO     | engine_strategy:strategy_loop:146 - 📝 State: waiting | BTC: $93,626 | Ups: $0.11
+2026-01-06 08:15:00.866 | INFO     | engine_strategy:strategy_loop:169 - 🎯 ENTRY SIGNAL: Down @ $0.880
+2026-01-06 08:15:00.969 | INFO     | engine_strategy:strategy_loop:123 - Order Success: PAPER FILL: BUY 11.36 @ $0.880
+2026-01-06 08:15:06.468 | INFO     | engine_strategy:strategy_loop:146 - 📝 State: position_open | BTC: $93,626 | Ups: $0.13

@@ -1,0 +1,15 @@
+2026-01-06 08:37:48.735 | INFO     | engine_strategy:run_strategy_engine:415 - Initialize Strategy Engine w/ FastAPI
+2026-01-06 08:37:48.737 | INFO     | engine_strategy:strategy_loop:180 - Starting Strategy Loop...
+2026-01-06 08:37:50.178 | INFO     | engine_strategy:strategy_loop:269 - 📝 State: waiting | BTC: $93,706 | Vol: 0.0 | Entry: $0.94 | Flow: 0.00
+2026-01-06 08:37:56.365 | INFO     | engine_strategy:strategy_loop:269 - 📝 State: waiting | BTC: $93,695 | Vol: 4.8 | Entry: $0.94 | Flow: 0.00
+2026-01-06 08:38:02.608 | INFO     | engine_strategy:strategy_loop:269 - 📝 State: waiting | BTC: $93,705 | Vol: 4.6 | Entry: $0.94 | Flow: 0.00
+2026-01-06 08:38:08.933 | INFO     | engine_strategy:strategy_loop:269 - 📝 State: waiting | BTC: $93,705 | Vol: 5.2 | Entry: $0.94 | Flow: 0.00
+2026-01-06 08:38:14.891 | INFO     | engine_strategy:strategy_loop:269 - 📝 State: waiting | BTC: $93,705 | Vol: 5.1 | Entry: $0.94 | Flow: 0.00
+2026-01-06 08:38:20.899 | INFO     | engine_strategy:strategy_loop:269 - 📝 State: waiting | BTC: $93,711 | Vol: 5.3 | Entry: $0.94 | Flow: 0.00
+2026-01-06 08:38:27.189 | INFO     | engine_strategy:strategy_loop:269 - 📝 State: waiting | BTC: $93,746 | Vol: 16.5 | Entry: $0.95 | Flow: 0.00
+2026-01-06 08:38:33.362 | INFO     | engine_strategy:strategy_loop:269 - 📝 State: waiting | BTC: $93,742 | Vol: 19.6 | Entry: $0.95 | Flow: 0.00
+2026-01-06 08:38:39.584 | INFO     | engine_strategy:strategy_loop:269 - 📝 State: waiting | BTC: $93,742 | Vol: 20.6 | Entry: $0.95 | Flow: 0.00
+2026-01-06 08:38:45.564 | INFO     | engine_strategy:strategy_loop:269 - 📝 State: waiting | BTC: $93,742 | Vol: 21.0 | Entry: $0.95 | Flow: 0.00
+2026-01-06 08:38:51.841 | INFO     | engine_strategy:strategy_loop:269 - 📝 State: waiting | BTC: $93,742 | Vol: 21.0 | Entry: $0.95 | Flow: 0.00
+2026-01-06 08:38:57.876 | INFO     | engine_strategy:strategy_loop:269 - 📝 State: waiting | BTC: $93,742 | Vol: 20.8 | Entry: $0.95 | Flow: 0.00
+2026-01-06 08:39:04.048 | INFO     | engine_strategy:strategy_loop:269 - 📝 State: waiting | BTC: $93,737 | Vol: 20.5 | Entry: $0.95 | Flow: 0.00

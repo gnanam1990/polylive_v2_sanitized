@@ -1,0 +1,25 @@
+2026-01-06 08:12:57.929 | INFO     | engine_strategy:run_strategy_engine:245 - Initialize Strategy Engine w/ FastAPI
+2026-01-06 08:12:57.931 | INFO     | engine_strategy:strategy_loop:89 - Starting Strategy Loop...
+2026-01-06 08:12:59.049 | INFO     | engine_strategy:strategy_loop:146 - 📝 State: waiting | BTC: $93,624 | Ups: $0.15
+2026-01-06 08:12:59.049 | INFO     | engine_strategy:strategy_loop:169 - 🎯 ENTRY SIGNAL: Down @ $0.855
+2026-01-06 08:12:59.158 | INFO     | engine_strategy:strategy_loop:123 - Order Success: PAPER FILL: BUY 11.70 @ $0.855
+2026-01-06 08:13:04.530 | INFO     | engine_strategy:strategy_loop:146 - 📝 State: position_open | BTC: $93,600 | Ups: $0.11
+2026-01-06 08:13:10.100 | INFO     | engine_strategy:strategy_loop:146 - 📝 State: position_open | BTC: $93,590 | Ups: $0.11
+2026-01-06 08:13:15.903 | INFO     | engine_strategy:strategy_loop:146 - 📝 State: position_open | BTC: $93,590 | Ups: $0.11
+2026-01-06 08:13:21.460 | INFO     | engine_strategy:strategy_loop:146 - 📝 State: position_open | BTC: $93,595 | Ups: $0.11
+2026-01-06 08:13:27.180 | INFO     | engine_strategy:strategy_loop:146 - 📝 State: position_open | BTC: $93,613 | Ups: $0.14
+2026-01-06 08:13:32.943 | INFO     | engine_strategy:strategy_loop:146 - 📝 State: position_open | BTC: $93,625 | Ups: $0.15
+2026-01-06 08:13:38.376 | INFO     | engine_strategy:strategy_loop:146 - 📝 State: position_open | BTC: $93,625 | Ups: $0.15
+2026-01-06 08:13:43.915 | INFO     | engine_strategy:strategy_loop:146 - 📝 State: position_open | BTC: $93,625 | Ups: $0.15
+2026-01-06 08:13:49.610 | INFO     | engine_strategy:strategy_loop:146 - 📝 State: position_open | BTC: $93,625 | Ups: $0.15
+2026-01-06 08:13:55.234 | INFO     | engine_strategy:strategy_loop:146 - 📝 State: position_open | BTC: $93,626 | Ups: $0.17
+2026-01-06 08:14:00.713 | INFO     | engine_strategy:strategy_loop:146 - 📝 State: position_open | BTC: $93,635 | Ups: $0.17
+2026-01-06 08:14:06.187 | INFO     | engine_strategy:strategy_loop:146 - 📝 State: position_open | BTC: $93,635 | Ups: $0.16
+2026-01-06 08:14:11.651 | INFO     | engine_strategy:strategy_loop:146 - 📝 State: position_open | BTC: $93,635 | Ups: $0.15
+2026-01-06 08:14:17.095 | INFO     | engine_strategy:strategy_loop:146 - 📝 State: position_open | BTC: $93,635 | Ups: $0.16
+2026-01-06 08:14:22.883 | INFO     | engine_strategy:strategy_loop:146 - 📝 State: position_open | BTC: $93,635 | Ups: $0.15
+2026-01-06 08:14:28.352 | INFO     | engine_strategy:strategy_loop:146 - 📝 State: position_open | BTC: $93,625 | Ups: $0.14
+2026-01-06 08:14:33.885 | INFO     | engine_strategy:strategy_loop:146 - 📝 State: position_open | BTC: $93,625 | Ups: $0.14
+2026-01-06 08:14:39.403 | INFO     | engine_strategy:strategy_loop:146 - 📝 State: position_open | BTC: $93,619 | Ups: $0.12
+2026-01-06 08:14:45.221 | INFO     | engine_strategy:strategy_loop:146 - 📝 State: position_open | BTC: $93,619 | Ups: $0.12
+2026-01-06 08:14:51.083 | INFO     | engine_strategy:strategy_loop:146 - 📝 State: position_open | BTC: $93,619 | Ups: $0.12

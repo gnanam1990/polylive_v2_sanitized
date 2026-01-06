@@ -1,14 +1,17 @@
 """
 Fetch current Polymarket BTC market data
 With manual market configuration support
+Refactored for Phase 3: Uses ORJSON and HTTPX
 """
-import requests
-import json
+import httpx
+import orjson
 import datetime
 import pytz
 import os
 import random
+import json # Fallback for complex object dumps if needed
 from dotenv import load_dotenv
+from shared_types import TradeData
 
 # Load environment variables
 load_dotenv()
@@ -19,28 +22,33 @@ POLYMARKET_MARKETS_URL = "https://gamma-api.polymarket.com/markets"
 CLOB_API_URL = "https://clob.polymarket.com/book"
 BINANCE_PRICE_URL = "https://api.binance.com/api/v3/ticker/price"
 BINANCE_KLINES_URL = "https://api.binance.com/api/v3/klines"
+CLOB_TRADES_URL = "https://clob.polymarket.com/trades"
 SYMBOL = "BTCUSDT"
 
 def get_clob_price(token_id):
     """Get best ask price from CLOB order book."""
     try:
-        response = requests.get(CLOB_API_URL, params={"token_id": token_id}, timeout=10)
-        response.raise_for_status()
-        data = response.json()
-        
-        bids = data.get('bids', [])
-        asks = data.get('asks', [])
-        
-        best_bid = max([float(b['price']) for b in bids]) if bids else 0.0
-        best_ask = min([float(a['price']) for a in asks]) if asks else 0.0
-        
-        if best_bid > 0 and best_ask > 0:
-            return (best_bid + best_ask) / 2
-        elif best_ask > 0:
-            return best_ask
-        elif best_bid > 0:
-            return best_bid
-        return 0.0
+        # Use httpx for synchronous requests (to keep logic simple for now)
+        # In a full async engine we would await this. 
+        # Since Data Engine polls in a loop, synchronous httpx is fine or we use Client.
+        with httpx.Client() as client:
+            response = client.get(CLOB_API_URL, params={"token_id": token_id}, timeout=10)
+            response.raise_for_status()
+            data = orjson.loads(response.content)
+            
+            bids = data.get('bids', [])
+            asks = data.get('asks', [])
+            
+            best_bid = max([float(b['price']) for b in bids]) if bids else 0.0
+            best_ask = min([float(a['price']) for a in asks]) if asks else 0.0
+            
+            if best_bid > 0 and best_ask > 0:
+                return (best_bid + best_ask) / 2
+            elif best_ask > 0:
+                return best_ask
+            elif best_bid > 0:
+                return best_bid
+            return 0.0
     except Exception as e:
         print(f"Error getting CLOB price: {e}")
         return 0.0
@@ -48,14 +56,16 @@ def get_clob_price(token_id):
 def find_active_btc_market():
     """Find any active BTC market on Polymarket."""
     try:
-        # Try gamma markets endpoint
-        response = requests.get(
-            POLYMARKET_MARKETS_URL, 
-            params={"active": "true", "closed": "false", "limit": 500},
-            timeout=10
-        )
-        response.raise_for_status()
-        markets = response.json()
+        with httpx.Client() as client:
+            # Try gamma markets endpoint
+            response = client.get(
+                POLYMARKET_MARKETS_URL, 
+                params={"active": "true", "closed": "false", "limit": 500},
+                timeout=10
+            )
+            response.raise_for_status()
+            markets = orjson.loads(response.content)
+        
         
         # Search for BTC markets
         for m in markets:
@@ -64,11 +74,11 @@ def find_active_btc_market():
                 # Parse token IDs and outcomes
                 clob_ids = m.get('clobTokenIds', '[]')
                 if isinstance(clob_ids, str):
-                    clob_ids = json.loads(clob_ids)
+                    clob_ids = orjson.loads(clob_ids)
                 
                 outcomes = m.get('outcomes', '[]')
                 if isinstance(outcomes, str):
-                    outcomes = json.loads(outcomes)
+                    outcomes = orjson.loads(outcomes)
                 
                 if len(clob_ids) >= 2 and len(outcomes) >= 2:
                     return {
@@ -88,10 +98,11 @@ def find_active_btc_market():
 def get_binance_current_price():
     """Get current BTC price from Binance."""
     try:
-        response = requests.get(BINANCE_PRICE_URL, params={"symbol": SYMBOL}, timeout=10)
-        response.raise_for_status()
-        data = response.json()
-        return float(data["price"]), None
+        with httpx.Client() as client:
+            response = client.get(BINANCE_PRICE_URL, params={"symbol": SYMBOL}, timeout=10)
+            response.raise_for_status()
+            data = orjson.loads(response.content)
+            return float(data["price"]), None
     except Exception as e:
         return None, str(e)
 
@@ -105,17 +116,45 @@ def get_binance_open_price(target_time_utc):
             "startTime": timestamp_ms,
             "limit": 1
         }
-        response = requests.get(BINANCE_KLINES_URL, params=params, timeout=10)
-        response.raise_for_status()
-        data = response.json()
+        with httpx.Client() as client:
+            response = client.get(BINANCE_KLINES_URL, params=params, timeout=10)
+            response.raise_for_status()
+            data = orjson.loads(response.content)
         
         if not data:
-            return None, "Candle not found"
+            return None, "Candle not found" # orjson loads returns python obj
+
         
         open_price = float(data[0][1])
         return open_price, None
     except Exception as e:
         return None, str(e)
+
+def get_recent_trades(token_id: str):
+    """Fetch recent trades from CLOB for Micro-Alpha analysis."""
+    try:
+        with httpx.Client() as client:
+            # Polymarket CLOB Trades endpoint
+            response = client.get(
+                CLOB_TRADES_URL, 
+                params={"asset_id": token_id, "limit": 20},
+                timeout=5
+            )
+            if response.status_code == 200:
+                raw_trades = orjson.loads(response.content)
+                parsed_trades = []
+                for t in raw_trades:
+                    # CLOB trade format: {'price': '0.5', 'size': '10', 'side': 'BUY', ...}
+                    parsed_trades.append(TradeData(
+                        price=float(t.get('price', 0)),
+                        size=float(t.get('size', 0)),
+                        side=str(t.get('side', 'UNKNOWN')).upper(),
+                        timestamp=datetime.datetime.now() # Simplify TS
+                    ))
+                return parsed_trades
+    except Exception as e:
+        pass
+    return []
 
 def generate_current_slug():
     """
@@ -170,19 +209,20 @@ def fetch_polymarket_data_struct():
             print(f"Looking for market slug: {target_slug}")
             try:
                 # Try to fetch via event slug using query param (path param returns 422)
-                response = requests.get(POLYMARKET_EVENTS_URL, params={"slug": target_slug}, timeout=5)
-                
-                if response.status_code == 200:
-                    events = response.json()
-                    if events and isinstance(events, list):
-                        event = events[0]
-                        markets = event.get('markets', [])
-                        if markets:
-                            m = markets[0]
-                            clob_ids = m.get('clobTokenIds', '[]')
-                            if isinstance(clob_ids, str): clob_ids = json.loads(clob_ids)
-                            outcomes = m.get('outcomes', '[]')
-                            if isinstance(outcomes, str): outcomes = json.loads(outcomes)
+                with httpx.Client() as client:
+                    response = client.get(POLYMARKET_EVENTS_URL, params={"slug": target_slug}, timeout=5)
+                    
+                    if response.status_code == 200:
+                        events = orjson.loads(response.content)
+                        if events and isinstance(events, list):
+                            event = events[0]
+                            markets = event.get('markets', [])
+                            if markets:
+                                m = markets[0]
+                                clob_ids = m.get('clobTokenIds', '[]')
+                                if isinstance(clob_ids, str): clob_ids = orjson.loads(clob_ids)
+                                outcomes = m.get('outcomes', '[]')
+                                if isinstance(outcomes, str): outcomes = orjson.loads(outcomes)
                             
                             market_found = {
                                 'question': m.get('question', ''),
@@ -229,6 +269,16 @@ def fetch_polymarket_data_struct():
             strike_hour = expiry_time - datetime.timedelta(hours=1)
             strike_price, _ = get_binance_open_price(strike_hour)
             
+            strike_price, _ = get_binance_open_price(strike_hour)
+            
+            # Fetch recent trades for Micro-Alpha (Phase 2)
+            # We'll fetch trades for the "favorite" token or just the first one found
+            recent_trades = []
+            if market_found.get('token_ids'):
+                # Try getting trades for the first token ID (usually Up or Down)
+                # In real HFT we'd get both, but sampling one is enough for "flow" proxy
+                 recent_trades = get_recent_trades(market_found['token_ids'][0])
+
             return {
                 "price_to_beat": strike_price or (current_price),
                 "current_price": current_price,
@@ -238,6 +288,7 @@ def fetch_polymarket_data_struct():
                 "target_time_utc": expiry_time,
                 "token_ids": market_found['token_ids'],
                 "outcomes": market_found['outcomes'],
+                "recent_trades": recent_trades,
                 "is_demo": False
             }, None
         

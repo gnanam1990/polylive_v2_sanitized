@@ -1,0 +1,12 @@
+2026-01-06 08:25:52.721 | INFO     | engine_strategy:run_strategy_engine:246 - Initialize Strategy Engine w/ FastAPI
+2026-01-06 08:25:52.723 | INFO     | engine_strategy:strategy_loop:90 - Starting Strategy Loop...
+2026-01-06 08:25:53.813 | INFO     | engine_strategy:strategy_loop:147 - 📝 State: waiting | BTC: $93,567 | Ups: $0.01
+2026-01-06 08:25:59.387 | INFO     | engine_strategy:strategy_loop:147 - 📝 State: waiting | BTC: $93,567 | Ups: $0.01
+2026-01-06 08:26:04.942 | INFO     | engine_strategy:strategy_loop:147 - 📝 State: waiting | BTC: $93,575 | Ups: $0.01
+2026-01-06 08:26:10.550 | INFO     | engine_strategy:strategy_loop:147 - 📝 State: waiting | BTC: $93,581 | Ups: $0.01
+2026-01-06 08:26:16.331 | INFO     | engine_strategy:strategy_loop:147 - 📝 State: waiting | BTC: $93,581 | Ups: $0.01
+2026-01-06 08:26:21.868 | INFO     | engine_strategy:strategy_loop:147 - 📝 State: waiting | BTC: $93,588 | Ups: $0.01
+2026-01-06 08:26:27.442 | INFO     | engine_strategy:strategy_loop:147 - 📝 State: waiting | BTC: $93,588 | Ups: $0.01
+2026-01-06 08:26:32.992 | INFO     | engine_strategy:strategy_loop:147 - 📝 State: waiting | BTC: $93,588 | Ups: $0.01
+2026-01-06 08:26:38.467 | INFO     | engine_strategy:strategy_loop:147 - 📝 State: waiting | BTC: $93,602 | Ups: $0.01
+2026-01-06 08:26:44.081 | INFO     | engine_strategy:strategy_loop:147 - 📝 State: waiting | BTC: $93,603 | Ups: $0.01

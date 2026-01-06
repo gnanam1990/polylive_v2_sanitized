@@ -1,0 +1,9 @@
+2026-01-06 08:11:45.002 | INFO     | __main__:main:27 - Initializing Reactor System...
+2026-01-06 08:11:45.005 | INFO     | __main__:main:56 - Starting Processes...
+2026-01-06 08:11:45.010 | INFO     | __main__:main:59 - Started DataEngine (PID: 27024)
+2026-01-06 08:11:45.014 | INFO     | __main__:main:59 - Started StrategyEngine (PID: 26176)
+2026-01-06 08:11:45.019 | INFO     | __main__:main:59 - Started ExecutionEngine (PID: 7584)
+2026-01-06 08:11:45.019 | INFO     | __main__:main:61 - System Operational. Press Ctrl+C to stop.
+2026-01-06 08:11:47.020 | CRITICAL | __main__:main:67 - StrategyEngine died unexpectedly! Shutting down system.
+2026-01-06 08:11:47.023 | INFO     | __main__:main:72 - Shutting down...
+2026-01-06 08:11:47.037 | INFO     | __main__:main:78 - Shutdown Compelte.

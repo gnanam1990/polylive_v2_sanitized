@@ -1,0 +1,6 @@
+2026-01-06 08:26:51.079 | INFO     | __main__:main:27 - Initializing Reactor System...
+2026-01-06 08:26:51.083 | INFO     | __main__:main:56 - Starting Processes...
+2026-01-06 08:26:51.088 | INFO     | __main__:main:59 - Started DataEngine (PID: 21240)
+2026-01-06 08:26:51.092 | INFO     | __main__:main:59 - Started StrategyEngine (PID: 5860)
+2026-01-06 08:26:51.096 | INFO     | __main__:main:59 - Started ExecutionEngine (PID: 15268)
+2026-01-06 08:26:51.096 | INFO     | __main__:main:61 - System Operational. Press Ctrl+C to stop.

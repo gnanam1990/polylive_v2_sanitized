@@ -1,0 +1,19 @@
+2026-01-06 08:20:41.665 | INFO     | engine_strategy:run_strategy_engine:246 - Initialize Strategy Engine w/ FastAPI
+2026-01-06 08:20:41.667 | INFO     | engine_strategy:strategy_loop:90 - Starting Strategy Loop...
+2026-01-06 08:20:42.752 | INFO     | engine_strategy:strategy_loop:147 - 📝 State: waiting | BTC: $93,587 | Ups: $0.04
+2026-01-06 08:20:42.752 | INFO     | engine_strategy:strategy_loop:170 - 🎯 ENTRY SIGNAL: Down @ $0.960
+2026-01-06 08:20:42.868 | INFO     | engine_strategy:strategy_loop:124 - Order Success: PAPER FILL: BUY 10.42 @ $0.960
+2026-01-06 08:20:48.700 | INFO     | engine_strategy:strategy_loop:147 - 📝 State: position_open | BTC: $93,587 | Ups: $0.04
+2026-01-06 08:20:54.263 | INFO     | engine_strategy:strategy_loop:147 - 📝 State: position_open | BTC: $93,587 | Ups: $0.04
+2026-01-06 08:20:59.883 | INFO     | engine_strategy:strategy_loop:147 - 📝 State: position_open | BTC: $93,587 | Ups: $0.04
+2026-01-06 08:21:05.362 | INFO     | engine_strategy:strategy_loop:147 - 📝 State: position_open | BTC: $93,587 | Ups: $0.04
+2026-01-06 08:21:10.819 | INFO     | engine_strategy:strategy_loop:147 - 📝 State: position_open | BTC: $93,587 | Ups: $0.04
+2026-01-06 08:21:16.313 | INFO     | engine_strategy:strategy_loop:147 - 📝 State: position_open | BTC: $93,587 | Ups: $0.04
+2026-01-06 08:21:16.795 | WARNING  | engine_strategy:strategy_loop:195 - 🛑 STOP LOSS: $0.571
+2026-01-06 08:21:16.910 | INFO     | engine_strategy:strategy_loop:124 - Order Success: PAPER FILL: SELL 10.42 @ $0.565
+2026-01-06 08:21:21.748 | INFO     | engine_strategy:strategy_loop:147 - 📝 State: waiting | BTC: $93,573 | Ups: $0.03
+2026-01-06 08:21:27.239 | INFO     | engine_strategy:strategy_loop:147 - 📝 State: waiting | BTC: $93,573 | Ups: $0.03
+2026-01-06 08:21:33.146 | INFO     | engine_strategy:strategy_loop:147 - 📝 State: waiting | BTC: $93,566 | Ups: $0.03
+2026-01-06 08:21:38.850 | INFO     | engine_strategy:strategy_loop:147 - 📝 State: waiting | BTC: $93,566 | Ups: $0.03
+2026-01-06 08:21:44.545 | INFO     | engine_strategy:strategy_loop:147 - 📝 State: waiting | BTC: $93,566 | Ups: $0.03
+2026-01-06 08:21:50.034 | INFO     | engine_strategy:strategy_loop:147 - 📝 State: waiting | BTC: $93,566 | Ups: $0.01
