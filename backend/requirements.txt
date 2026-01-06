@@ -1,0 +1,15 @@
+# Core dependencies
+fastapi
+uvicorn
+requests
+pytz
+python-dotenv
+
+# Trading (for live mode)
+py-clob-client
+
+# WebSocket for real-time data
+websockets
+
+# Web3 for balance fetching
+web3
