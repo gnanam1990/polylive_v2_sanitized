@@ -382,7 +382,6 @@ async def strategy_loop(market_queue: Queue, execution_queue: Queue, feedback_qu
                             reason="Smart Stop Loss"
                         )
                         execution_queue.put(req)
-                        execution_queue.put(req)
                         state = TradeState.STOPPED_OUT
                         position = None
                         bot_state.status = state

@@ -268,9 +268,7 @@ def fetch_polymarket_data_struct():
             # We'll use Binance Open for the current hour as a proxy.
             strike_hour = expiry_time - datetime.timedelta(hours=1)
             strike_price, _ = get_binance_open_price(strike_hour)
-            
-            strike_price, _ = get_binance_open_price(strike_hour)
-            
+
             # Fetch recent trades for Micro-Alpha (Phase 2)
             # We'll fetch trades for the "favorite" token or just the first one found
             recent_trades = []
